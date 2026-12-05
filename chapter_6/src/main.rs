@@ -77,4 +77,113 @@ fn main() {
         // so it cant make the object of Option<T>
     }
 
+    //-------- Match Flow construct
+    {
+        // Match is used to match the input to certain patterns and then execute code based on which
+        // pattern it matches
+        enum Coin {
+            Ek,
+            Do,
+            Paanch,
+            Dus,
+            Biis,
+        }
+        
+        // We created a enum call Coin, now suppose if I have a object of Coin, and I want to get
+        // the value of that Coin. We can use Match for that.
+
+        impl Coin {
+            fn get_coin_value(&self) -> u8 {
+                match self {            // Match keyword is followed by the Expression, here self is expression.
+                    Coin::Ek => 1,      // Each of these lines in Match is called an Arm.
+                    Coin::Do => 2,      // It's format is Pattern => some Code that returns value
+                    Coin::Paanch => {   // You can have multi line code block surrounded by Curly braces
+                        println!("Paanch Rupiye ka sikka.");
+                        5
+                    },
+                    Coin::Dus => 10,
+                    Coin::Biis => 20,
+                }
+
+                // Every arm should return same data type.
+                // We can use println statements also, since they return () type, but just ensure
+                //      that every other arm also returns same.
+            }
+
+            fn _print_coin_value(&self) {
+                match self {
+                    Coin::Ek => println!("Ek"),
+                    Coin::Do => println!("do"),
+                    Coin::Paanch => println!("paanch"),
+                    Coin::Dus => println!("Dus"),
+                    Coin::Biis => println!("Biss"),
+                }
+            }
+        }
+
+        let some_coin = Coin::Paanch;
+        println!("Value of this coin is: {}", some_coin.get_coin_value());
+    }
+
+    {
+        // Suppose in Some pattern matching you want to use the value contained in the object, you
+        // can in following way
+        #[derive(Debug)]
+        enum MintingLocation {
+            Mumbai,
+            Kolkata,
+            Nodia,
+            Hyderabad,
+        }
+
+        enum Coin {
+            Ek(MintingLocation),
+            Do(MintingLocation),
+            Dus(MintingLocation),
+        }
+
+        fn get_coin_value(coin: Coin) {
+            match coin {
+                Coin::Ek(location) => println!("Printed at: {:?}", location),
+                Coin::Do(location) => println!("Printed at: {:?}", location),
+                Coin::Dus(location) => println!("Printed at: {:?}", location),
+            }
+            // Here the value in the variable passed to this method automatically binds to location
+            // var in the Match Arm. This way you can use the value present in the enum
+        }
+
+        let some_coin = Coin::Ek(MintingLocation::Nodia);
+        
+        get_coin_value(some_coin);
+    }
+    {
+        let num = Some(5);
+
+        fn plus_one(num: Option<i32>) -> Option<i32> {
+            match num {
+                None => None,
+                Some(i) => Some(i+1),
+            }
+        }
+
+        let _six = plus_one(num);
+        let _none = plus_one(None);
+    }
+
+    //###### Match in Rust is exhaustive i.e. we need to handle all possibilities, i.e. have an Arm
+    //          for all possibilities.
+    
+    {
+        let num = 6;
+        
+        match num {
+            2 => println!("number is 2"),
+            3 => println!("number is 3"),
+            // other => println!("some other number"),
+            // if you dont use the other var in the you can replace it with _
+            // _ => println!("some other number"),
+            other => println!("number is {}", other),
+        }
+    }
+    
 }
